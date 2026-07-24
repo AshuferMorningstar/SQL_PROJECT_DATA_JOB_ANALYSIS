@@ -1,15 +1,16 @@
-SELECT 
-    job_title,
-    salary_year_avg,
-    CASE 
-        WHEN salary_year_avg > 130000 THEN 'High Salary'
-        WHEN salary_year_avg BETWEEN 85000 AND 130000 THEN 'Standard Salary'
-        ELSE 'Low Salary'
-    END AS salary_bucket
-FROM 
-    job_postings_fact
-WHERE 
-    job_title LIKE '%Data Analyst%'
-    AND salary_year_avg IS NOT NULL
-ORDER BY 
-    salary_year_avg DESC;
+
+COPY company_dim
+FROM 'C:\Program Files\PostgreSQL\16\data\Datasets\sql_course\company_dim.csv'
+WITH (FORMAT csv, HEADER true, DELIMITER ',', ENCODING 'UTF8');
+
+COPY skills_dim
+FROM 'C:\Program Files\PostgreSQL\16\data\Datasets\sql_course\skills_dim.csv'
+WITH (FORMAT csv, HEADER true, DELIMITER ',', ENCODING 'UTF8');
+
+COPY job_postings_fact
+FROM 'C:\Program Files\PostgreSQL\16\data\Datasets\sql_course\job_postings_fact.csv'
+WITH (FORMAT csv, HEADER true, DELIMITER ',', ENCODING 'UTF8');
+
+COPY skills_job_dim
+FROM 'C:\Program Files\PostgreSQL\16\data\Datasets\sql_course\skills_job_dim.csv'
+WITH (FORMAT csv, HEADER true, DELIMITER ',', ENCODING 'UTF8');
